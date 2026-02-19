@@ -7,29 +7,23 @@
 | Language specification v1.0 | 2026-02-19 |
 | Type system design | 2026-02-19 |
 | Entity and function semantics | 2026-02-19 |
-| Reason block design | 2026-02-19 |
-| Evolve block design | 2026-02-19 |
-| HTTP server API design | 2026-02-19 |
-| CLI command set design | 2026-02-19 |
-| Auto-documentation pipeline design | 2026-02-19 |
-| Contract and intent routing design | 2026-02-19 |
-| GitHub repository and wiki | 2026-02-19 |
-
-## 🚧 In Progress
-
-- **Parser and AST** — Parsing `.aid` files into an abstract syntax tree
-- **Type checker** — Static type analysis with inference
-- **Cortex engine V1** — Keyword matching for `reason` blocks
-- **Rust transpiler** — AID AST → Rust source code
-- **WASM compilation** — Rust → WebAssembly pipeline
+| Reason block design + V1 implementation | 2026-02-19 |
+| Evolve block design + V1 telemetry | 2026-02-19 |
+| HTTP server API design + Axum codegen | 2026-02-19 |
+| CLI command set (build, run, clean, docs, fmt, lint, cortex, rollback, evolve) | 2026-02-19 |
+| Auto-documentation pipeline | 2026-02-19 |
+| Contract validation (English rules → type-safe validators) | 2026-02-19 |
+| Full parser (entities, async, pattern matching, loops, error handling, contracts, implements) | 2026-02-19 |
+| Rust transpiler (AST → Rust/Axum code generation) | 2026-02-19 |
+| GitHub repository, wiki, and project website | 2026-02-19 |
+| 4 working examples (hello, tickets, full-demo, contracts) | 2026-02-19 |
+| v0.1.0-alpha release | 2026-02-19 |
 
 ## 📋 Planned
 
-- **Intent routing implementation** — AI-native HTTP routing via Cortex
-- **Contract implementation** — Natural language validation rules → generated validators
-- **Evolve telemetry pipeline** — Runtime feedback loop for self-improving reason blocks
-- **Auto-documentation generator** — Compile-time doc generation from AST + Cortex
-- **Standard library** — `std.http`, `std.json`, `std.io`, `std.time`, `std.crypto`, etc.
+- **Intent routing** — AI-native HTTP routing via Cortex (compile-time route table generation)
+- **WASM compilation target** — Switch from native binary to wasm32-wasi
+- **Standard library expansion** — `std.db`, `std.html`, `std.ws`, `std.crypto`
 - **Test framework** — Built-in testing with reason block–specific assertions
 
 ## 🔮 Future Vision
