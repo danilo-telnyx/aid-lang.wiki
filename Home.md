@@ -17,10 +17,10 @@ The core innovation is the `reason` block — a language construct that lets dev
 - Auto-documentation generated at every build
 - CLI: build, run, clean, docs, fmt, lint, cortex, rollback, evolve
 - std.http → Axum mapping with routes, middleware, JSON support
-- 4 working examples: hello, tickets, full-demo, contracts
+- Intent routing: auto-discovery by naming convention, /api/routes endpoint
+- 5 working examples: hello, tickets, full-demo, contracts, intent
 
 ### ⬜ Planned
-- Intent routing (AI-native HTTP routing)
 - WASM compilation target
 - Cortex V1 with local AI model
 - Package manager
@@ -33,7 +33,7 @@ The core innovation is the `reason` block — a language construct that lets dev
 - **Entities** — structured data types with methods and defaults
 - **`reason` blocks** — AI-powered decision logic as a language construct
 - **`evolve` blocks** — self-improving code through telemetry feedback loops
-- **Intent routing** — AI-native HTTP request routing (planned)
+- **Intent routing** — AI-native HTTP request routing ✅
 - **Contracts** — natural language validation rules compiled to type-safe validators ✅
 - **Auto-documentation** — every build generates complete docs automatically
 - **HTTP server** built into the standard library

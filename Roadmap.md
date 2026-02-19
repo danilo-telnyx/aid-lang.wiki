@@ -17,11 +17,12 @@
 | Rust transpiler (AST → Rust/Axum code generation) | 2026-02-19 |
 | GitHub repository, wiki, and project website | 2026-02-19 |
 | 4 working examples (hello, tickets, full-demo, contracts) | 2026-02-19 |
+| Intent routing (auto-discovery by naming convention, /api/routes endpoint) | 2026-02-19 |
+| 5 working examples (hello, tickets, full-demo, contracts, intent) | 2026-02-19 |
 | v0.1.0-alpha release | 2026-02-19 |
 
 ## 📋 Planned
 
-- **Intent routing** — AI-native HTTP routing via Cortex (compile-time route table generation)
 - **WASM compilation target** — Switch from native binary to wasm32-wasi
 - **Standard library expansion** — `std.db`, `std.html`, `std.ws`, `std.crypto`
 - **Test framework** — Built-in testing with reason block–specific assertions

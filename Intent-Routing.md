@@ -1,8 +1,47 @@
 # Intent Routing
 
-> **Status: Planned** — This feature is designed but not yet implemented.
+> **Status: ✅ Implemented** (v0.1.0-alpha)
 
-Intent routing is an AI-native approach to HTTP request routing. Instead of manually mapping URL patterns to handlers, the Cortex analyzes your handler functions and builds an optimized routing table at compile time.
+Intent routing is an AI-native approach to HTTP request routing. Instead of manually mapping URL patterns to handlers, the compiler analyzes your handler functions by naming convention and builds an optimized routing table at compile time.
+
+## Auto-Discovery Rules
+
+The compiler discovers handler functions by their naming prefix:
+
+| Prefix | HTTP Method | Example |
+|--------|-------------|---------|
+| `create_` | POST | `create_user` → `POST /api/users` |
+| `get_` | GET | `get_user` → `GET /api/users/:id` |
+| `list_` | GET | `list_users` → `GET /api/users` |
+| `delete_` | DELETE | `delete_user` → `DELETE /api/users/:id` |
+
+## The `/api/routes` Endpoint
+
+Every intent-routed server automatically exposes a `GET /api/routes` endpoint that returns the routing table as JSON:
+
+```json
+{
+  "routes": [
+    { "method": "POST", "path": "/api/users", "handler": "create_user", "source": "intent" },
+    { "method": "GET", "path": "/api/users/:id", "handler": "get_user", "source": "intent" },
+    { "method": "GET", "path": "/api/users", "handler": "list_users", "source": "intent" }
+  ]
+}
+```
+
+## Working Example: `intent.aid`
+
+The `intent.aid` example demonstrates 7 auto-discovered routes from handler functions. All routes are auto-discovered, explicit routes always override intent routes, and unmatched paths return 404.
+
+## Test Results
+
+All intent routing tests pass:
+- ✅ Auto-discovery of handler functions by naming convention
+- ✅ Correct HTTP method mapping (create→POST, get→GET, list→GET, delete→DELETE)
+- ✅ `/api/routes` endpoint returns routing table as JSON
+- ✅ Explicit routes override intent routes
+- ✅ 404 fallback for unmatched paths
+- ✅ 7 routes auto-discovered in intent.aid example
 
 ## Syntax
 
