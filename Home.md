@@ -2,27 +2,28 @@
 
 AID is a statically typed, compiled programming language designed for building intelligent APIs and web services. It introduces **embedded reasoning** — the ability to declare AI-powered decision logic directly in source code using natural language, compiled and optimized alongside traditional code.
 
-AID compiles to native binaries via Rust transpilation (WASM target planned), ensuring high performance and portability. The language combines Go-like readability with Rust-like safety guarantees, adding first-class AI constructs that feel native to the language rather than bolted on.
+AID compiles to native binaries or WebAssembly via Rust transpilation, ensuring high performance and portability. The language combines Go-like readability with Rust-like safety guarantees, adding first-class AI constructs that feel native to the language rather than bolted on.
 
 The core innovation is the `reason` block — a language construct that lets developers declare *what* a decision should achieve while the Cortex (a local AI reasoning engine) handles the *how*. No cloud API calls, no network dependency. Everything runs locally.
 
-## Current Status (v0.1.0-alpha)
+## Current Status (v0.1.0) 🎉
 
-### ✅ Working
+### ✅ All Roadmap Features Complete
 - Rust compiler with pest parser (~5,000+ lines)
 - Full parser: entities, functions, async, pattern matching, loops, error handling, contracts, implements
 - Reason blocks: AI-powered decision functions (V1 keyword matching)
 - Evolve blocks: runtime telemetry logging + /telemetry endpoint
 - Contract validation: English rules → type-safe validators + /validate endpoint
+- Intent routing: auto-discovery by naming convention, /api/routes endpoint
+- WASM compilation target (`--target wasm` → wasm32-wasip1)
 - Auto-documentation generated at every build
 - CLI: build, run, clean, docs, fmt, lint, cortex, rollback, evolve
 - std.http → Axum mapping with routes, middleware, JSON support
-- Intent routing: auto-discovery by naming convention, /api/routes endpoint
-- 5 working examples: hello, tickets, full-demo, contracts, intent
+- 6 working examples: hello, tickets, full-demo, contracts, intent, wasm-module
 
-### ⬜ Planned
-- WASM compilation target
+### 🔮 Next (v0.2.0)
 - Cortex V1 with local AI model
+- Standard library expansion (std.db, std.html)
 - Package manager
 - VS Code extension
 

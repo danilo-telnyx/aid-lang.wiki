@@ -19,13 +19,17 @@
 | 4 working examples (hello, tickets, full-demo, contracts) | 2026-02-19 |
 | Intent routing (auto-discovery by naming convention, /api/routes endpoint) | 2026-02-19 |
 | 5 working examples (hello, tickets, full-demo, contracts, intent) | 2026-02-19 |
-| v0.1.0-alpha release | 2026-02-19 |
+| WASM compilation target (`--target wasm` → wasm32-wasip1) | 2026-02-19 |
+| 6 working examples (hello, tickets, full-demo, contracts, intent, wasm-module) | 2026-02-19 |
+| **v0.1.0 release — All roadmap features complete** | **2026-02-19** |
 
-## 📋 Planned
+## 📋 v0.2.0 Roadmap
 
-- **WASM compilation target** — Switch from native binary to wasm32-wasi
-- **Standard library expansion** — `std.db`, `std.html`, `std.ws`, `std.crypto`
+- **Cortex V1** — Quantized local model (~1B params) replacing keyword matching
+- **Standard library expansion** — `std.db` (database), `std.html` (templating), `std.ws` (WebSocket), `std.crypto`
 - **Test framework** — Built-in testing with reason block–specific assertions
+- **Evolve V2** — Telemetry-driven retraining with approval workflow
+- **Generics / Traits** — Full generic type parameters
 
 ## 🔮 Future Vision
 

@@ -28,7 +28,7 @@ AID Source (.aid)
   └────┬────────┘
        │
   ┌────▼────────┐
-  │  Compile     │──▶ WebAssembly binary (.wasm)
+  │  Compile     │──▶ Native binary or WASM (.wasm)
   └────┬────────┘
        │
   ┌────▼────────┐
@@ -112,3 +112,31 @@ backend = "model"       # "model" | "vector" | "auto"
 ```
 
 Both backends run entirely locally with no network access.
+
+## Compilation Targets
+
+AID supports two compilation targets:
+
+| Target | Flag | Output | Use Case |
+|--------|------|--------|----------|
+| **Native** (default) | `--target native` | Platform binary (macOS/Linux) | Production servers, CLI tools |
+| **WASM** | `--target wasm` | `.wasm` binary (wasm32-wasip1) | Edge computing, sandboxed execution, portability |
+
+### WASM Compilation
+
+When building with `--target wasm`, the compiler:
+1. Transpiles AID → Rust (same as native)
+2. Compiles Rust → wasm32-wasip1 using the `wasm32-wasip1` target
+3. Produces a `.wasm` binary (typically ~1.9 MB for a full module)
+
+```bash
+$ aid build examples/wasm-module.aid --target wasm
+  ✓ Parse
+  ✓ Transpile
+  ✓ Compile (wasm32-wasip1)
+  ✓ Binary → build/aid-wasm-module.wasm (1.9 MB)
+  ✓ Docs
+  Build complete
+```
+
+WASM modules can be run with any WASI-compatible runtime (Wasmtime, Wasmer, etc.).
