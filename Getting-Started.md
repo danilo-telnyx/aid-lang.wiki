@@ -3,69 +3,44 @@
 ## Installation
 
 ```bash
-# Install the AID toolchain
-curl -sSf https://install.aidlang.dev | sh
+# Clone the repo
+git clone https://github.com/danilo-telnyx/aid-lang.git
+cd aid-lang
 
-# Verify installation
-aid --version
+# Build the compiler (requires Rust)
+cd compiler && cargo build --release
 ```
 
-The installer provides:
-- `aid` — compiler and build tool
-- `cortex` — the local reasoning engine
-- `aid-doc` — documentation generator (also runs automatically on build)
-
-## Project Structure
-
-```
-my-project/
-├── aid.toml            # Project configuration
-├── src/
-│   ├── main.aid        # Entry point
-│   └── models/
-│       └── user.aid    # Entity definitions
-├── build/
-│   ├── output.wasm     # Compiled binary
-│   └── docs/           # Auto-generated documentation
-└── .cortex/
-    ├── telemetry/      # Evolve tracking data
-    └── cache/          # Cortex compilation cache
-```
-
-Create a new project with:
+## Create a New Project
 
 ```bash
-aid new my-api
-cd my-api
+# Full API project (default) — templates, static files, migrations
+./target/release/aid new my-api
+
+# Minimal project
+./target/release/aid new my-api --template minimal
 ```
 
-### Project Configuration (`aid.toml`)
+### API Template Structure
 
-```toml
-[project]
-name = "my-api"
-version = "0.1.0"
-entry = "src/main.aid"
-
-[cortex]
-mode = "hybrid"         # static | dynamic | hybrid
-confidence = 0.85       # minimum confidence threshold
-model = "cortex-1b"     # local model to use
-
-[build]
-target = "wasm"
-optimize = true
-docs = true             # generate docs on every build
-
-[evolve]
-storage = ".cortex/telemetry"
-auto_approve = false    # require human approval for logic changes
+```
+my-api/
+├── main.aid              # Entry point with std.http, std.env, std.html
+├── .env                  # Environment config
+├── .env.example          # Config template
+├── .gitignore
+├── README.md
+├── templates/
+│   └── index.html        # HTML template
+├── public/
+│   └── style.css         # Static assets
+└── migrations/
+    └── 001_init.sql      # Database migrations
 ```
 
 ## Hello World
 
 ```aid
-// src/main.aid
 module main
 
 use std.http
@@ -84,38 +59,30 @@ fn main() {
 ## Build and Run
 
 ```bash
-# Build only
-aid build
+# Build
+./target/release/aid build main.aid
 
-# Build and run
-aid run
-
-# Build, run, and watch for changes
-aid run --watch
+# Run
+./build/aid-main
+# → 🚀 AID server listening on http://0.0.0.0:8080
 ```
 
-Example output:
+## Enable Local AI (Cortex V1)
 
+```bash
+# Download a model (~670MB)
+./target/release/aid cortex pull
+
+# Start the sidecar
+./target/release/aid cortex serve
+
+# Now build — reason blocks use the local LLM!
+./target/release/aid build main.aid
 ```
-$ aid build
 
-  AID Compiler v1.0.0
-  ────────────────────
-  ✓ Parse          1 file, 0 errors
-  ✓ Type Check     5 symbols resolved
-  ✓ Transpile      Generated 84 lines of Rust
-  ✓ Compile        build/output.wasm (42 KB)
-  ✓ Docs           build/docs/ (2 files)
-
-  Build complete in 1.1s
-
-$ aid run
-→ Server listening on http://localhost:8080
-```
+See [[Cortex V1]] for full configuration details.
 
 ## What Happens Under the Hood
-
-The AID compilation pipeline has six stages:
 
 ```
 AID Source (.aid)
@@ -124,26 +91,39 @@ AID Source (.aid)
    1. Parse ──────────▶ Abstract Syntax Tree (AST)
        │
        ▼
-   2. Type Check ─────▶ All types resolved, errors caught
+   2. Cortex Process ─▶ reason/evolve/intent/contract → optimized logic
        │
        ▼
-   3. Cortex Process ─▶ reason/evolve/intent/contract → optimized logic
+   3. Transpile ──────▶ Rust source code (+ codegen for std.db, std.auth, etc.)
        │
        ▼
-   4. Transpile ──────▶ Rust source code
+   4. Compile ────────▶ Native binary or WASM
        │
        ▼
-   5. Compile ────────▶ WebAssembly binary (.wasm)
-       │
-       ▼
-   6. Document ───────▶ Markdown/HTML docs (auto-generated)
+   5. Document ───────▶ Auto-generated docs
 ```
 
-1. **Parse** — `.aid` files are parsed into an AST
-2. **Type Check** — Static type analysis with inference; all types resolved
-3. **Cortex Process** — The Cortex engine processes AI constructs (`reason`, `evolve`, `intent`, `contract`) and generates optimized decision logic
-4. **Transpile** — The enriched AST is transpiled to Rust
-5. **Compile** — Rust compiles to WebAssembly
-6. **Document** — Documentation is generated from the AST + Cortex outputs
+## CLI Quick Reference
 
-Documentation generation is not optional — it's a compiler output, as fundamental as the binary itself.
+| Command | Description |
+|---------|-------------|
+| `aid build <file>` | Parse → transpile → compile |
+| `aid build --target wasm` | Compile to WebAssembly |
+| `aid run` | Build and run |
+| `aid new <name>` | Create a new project |
+| `aid clean` | Remove build artifacts |
+| `aid docs` | Generate documentation |
+| `aid fmt` | Format source files |
+| `aid lint` | Lint source files |
+| `aid cortex pull` | Download LLM model |
+| `aid cortex serve` | Start Cortex sidecar |
+| `aid cortex status` | Check Cortex health |
+
+See [[CLI Reference]] for the complete command reference.
+
+## Next Steps
+
+- [[Reason Blocks]] — AI-powered decision functions
+- [[std.db]] — Database operations
+- [[std.auth]] — Authentication
+- [[Cortex V1]] — Local AI setup

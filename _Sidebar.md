@@ -1,4 +1,4 @@
-**AID Language**
+**AID Language** `v0.2.0`
 * [[Home]]
 * [[Getting Started]]
 
@@ -16,10 +16,18 @@
 * [[Evolve Blocks]]
 * [[Intent Routing]]
 * [[Contracts]]
+* [[Cortex V1]]
 
-**Server & Tools**
+**Standard Library**
 * [[HTTP Server]]
+* [[std.db]]
+* [[std.env]]
+* [[std.auth]]
+* [[std.html]]
+
+**Developer Tools**
 * [[CLI Reference]]
+* [[Package Spec]]
 
 **Project**
 * [[Architecture]]

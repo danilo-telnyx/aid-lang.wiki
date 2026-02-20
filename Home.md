@@ -4,28 +4,32 @@ AID is a statically typed, compiled programming language designed for building i
 
 AID compiles to native binaries or WebAssembly via Rust transpilation, ensuring high performance and portability. The language combines Go-like readability with Rust-like safety guarantees, adding first-class AI constructs that feel native to the language rather than bolted on.
 
-The core innovation is the `reason` block — a language construct that lets developers declare *what* a decision should achieve while the Cortex (a local AI reasoning engine) handles the *how*. No cloud API calls, no network dependency. Everything runs locally.
+## Current Status: v0.2.0 — The 3 Pillars 🎉
 
-## Current Status (v0.1.0) 🎉
+### 🏛️ Pillar 1: Standard Library
+- **[[std.db]]** — SQLite database (connect, query, execute, migrate)
+- **[[std.env]]** — Environment variables & .env files
+- **[[std.auth]]** — JWT tokens, bcrypt hashing, API keys, middleware
+- **[[std.html]]** — HTML templates, static file serving, redirects
 
-### ✅ All Roadmap Features Complete
-- Rust compiler with pest parser (~5,000+ lines)
-- Full parser: entities, functions, async, pattern matching, loops, error handling, contracts, implements
-- Reason blocks: AI-powered decision functions (V1 keyword matching)
-- Evolve blocks: runtime telemetry logging + /telemetry endpoint
-- Contract validation: English rules → type-safe validators + /validate endpoint
-- Intent routing: auto-discovery by naming convention, /api/routes endpoint
-- WASM compilation target (`--target wasm` → wasm32-wasip1)
-- Auto-documentation generated at every build
-- CLI: build, run, clean, docs, fmt, lint, cortex, rollback, evolve
-- std.http → Axum mapping with routes, middleware, JSON support
-- 6 working examples: hello, tickets, full-demo, contracts, intent, wasm-module
+### 🧠 Pillar 2: Cortex V1
+- **[[Cortex V1]]** — Local LLM via llama.cpp sidecar, keyword fallback
+- No cloud, no network, 100% local AI
 
-### 🔮 Next (v0.2.0)
-- Cortex V1 with local AI model
-- Standard library expansion (std.db, std.html)
-- Package manager
-- VS Code extension
+### 🛠️ Pillar 3: Developer Tools
+- `aid new` — Project scaffolding (`--template api|minimal`)
+- VS Code extension — Syntax highlighting & autocomplete
+- **[[Package Spec]]** — aid.toml, semver, registry design
+
+### 🚀 Showcase
+- **Webhook Classifier** — Complete app using every AID feature (std.db, std.env, std.auth, std.html, reason, evolve, contracts, intent routing)
+
+### ✅ Everything from v0.1.0
+- Rust compiler with pest parser (~5,000+ lines, 58 tests)
+- Reason blocks, evolve blocks, contracts, intent routing
+- WASM compilation, auto-documentation
+- Full CLI: build, run, new, clean, docs, fmt, lint, cortex, rollback, evolve
+- 12 working examples
 
 ## Key Features
 
@@ -34,10 +38,11 @@ The core innovation is the `reason` block — a language construct that lets dev
 - **Entities** — structured data types with methods and defaults
 - **`reason` blocks** — AI-powered decision logic as a language construct
 - **`evolve` blocks** — self-improving code through telemetry feedback loops
-- **Intent routing** — AI-native HTTP request routing ✅
-- **Contracts** — natural language validation rules compiled to type-safe validators ✅
+- **Intent routing** — AI-native HTTP request routing
+- **Contracts** — natural language validation rules compiled to type-safe validators
 - **Auto-documentation** — every build generates complete docs automatically
-- **HTTP server** built into the standard library
+- **Standard library** — std.db, std.env, std.auth, std.html
+- **Cortex V1** — local LLM for reason blocks
 - **No null** — use `option<T>` for absent values, `result<T,E>` for errors
 
 ## Wiki Pages
@@ -56,7 +61,13 @@ The core innovation is the `reason` block — a language construct that lets dev
 | **Evolve Blocks** | [[Evolve Blocks]] |
 | **Intent Routing** | [[Intent Routing]] |
 | **Contracts** | [[Contracts]] |
+| **Cortex V1** | [[Cortex V1]] |
 | **HTTP Server** | [[HTTP Server]] |
+| **std.db** | [[std.db]] |
+| **std.env** | [[std.env]] |
+| **std.auth** | [[std.auth]] |
+| **std.html** | [[std.html]] |
+| **Package Spec** | [[Package Spec]] |
 | **CLI Reference** | [[CLI Reference]] |
 | **Architecture** | [[Architecture]] |
 | **Roadmap** | [[Roadmap]] |
